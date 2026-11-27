@@ -1,0 +1,3 @@
+# Every change to who may call whom, and to the realm, needs the product's security owners.
+# Replace with the product's team (e.g. @acme-pay/security) when the repo is made.
+*  @valxel-platform/security

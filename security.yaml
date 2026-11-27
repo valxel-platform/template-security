@@ -1,0 +1,39 @@
+# This product's security spec. Reviewed by its security owners (CODEOWNERS) and checked on every
+# pull request by platform-security's checker. Its Keycloak realm is generated from it, and on merge
+# the Valxel SDLC sets each component's allowed callers from `calls`; OpenChoreo applies them with
+# each component's next release. Replace `example` with the product's names.
+product: example
+domain: example.valxel.com              # the web app's origin: https://<domain>
+# The product's API audience: every service checks tokens carry it (APP_AUDIENCE).
+audience: example-api
+# Permissions the services declare (@PreAuthorize SCOPE_...), and who gets them by role.
+scopes:
+  greetings:read: [member, admin]
+  greetings:write: [admin]
+roles: [member, admin]
+token_lifetime_seconds: 300             # access tokens: short; the BFF refreshes them
+bff:
+  client_id: example-bff
+# Mobile apps (template-mobile): public clients, one redirect URI per build's scheme. The BFF
+# accepts their tokens on /mobile/api/** (BFF_MOBILE_AUDIENCE: the audience above).
+mobile:
+  - client_id: example-mobile
+    redirect_uris: [com.valxel.example://callback, com.valxel.example.dev://callback, com.valxel.example.development://callback]
+offline_sessions: { idle_days: 7, max_days: 30 }   # how long a phone stays signed in without signal
+services:
+  - name: example-service               # each service: an audience-only client
+    calls: []                           # same product: forward the token (mesh proves the caller)
+    exchanges: []                       # other trust domains: [{audience, scope}]
+agents:
+  - name: example-agent
+    mcp_servers:
+      - { audience: example-care-mcp, scope: "tasks:read tasks:write" }
+mcp_servers:
+  - name: example-care-mcp
+# Who may call whom, by component name, in each environment's namespace (the Valxel SDLC proposes
+# these from an approved design's Endpoints at G4). Everything else is denied by the mesh. Port 8081
+# is the management port: only the platform's metrics collector reaches it.
+calls:
+  - { from: example-bff, to: example-service, port: 8080 }
+  - { from: example-bff, to: example-web, port: 8080 }
+  - { from: example-agent, to: example-care-mcp, port: 8080 }
