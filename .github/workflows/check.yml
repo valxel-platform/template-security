@@ -10,6 +10,8 @@ permissions:
 
 jobs:
   check:
-    uses: valxel-platform/platform-security/.github/workflows/check.yml@v0.2.0
+    # platform-security's checker, pinned by commit (v0.2.0's, which isn't tagged yet): the commit
+    # can't move, a tag can. Move both lines together.
+    uses: valxel-platform/platform-security/.github/workflows/check.yml@1903607f4bf829ac6058808030902586db0864b1  # v0.2.0
     with:
-      version: v0.2.0
+      version: 1903607f4bf829ac6058808030902586db0864b1  # v0.2.0
