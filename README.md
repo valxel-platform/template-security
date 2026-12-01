@@ -5,7 +5,7 @@ roles) and `calls`, who may call whom inside each environment. Everything not li
 
 - **Who changes it:** the Valxel SDLC proposes the calls an approved design adds (at G4), as a pull
   request here. People can edit it too. The product's security owners review every change.
-- **What checks it:** `check` runs platform-security's checker at a pinned release, so the spec
+- **What checks it:** `check` runs platform-security's checker at a pinned commit (a release's), so the spec
   can't declare what the platform forbids (long-lived tokens, wildcard redirects, the management
   port 8081).
 - **What applies it:** on merge, the Valxel SDLC sets each component's allowed callers in
